@@ -1,0 +1,25 @@
+<!--pages/library/library.wxml-->
+<view class="container">
+  <view class="search-box">
+    <input class="search-input" placeholder="搜索象名、象辞..." placeholder-class="ph" value="{{filterKey}}" bindinput="onSearch" />
+  </view>
+
+  <view class="gua-grid">
+    <view wx:for="{{guaList}}" wx:key="num" class="gua-card" bindtap="goDetail" data-index="{{index}}">
+      <view class="gua-num">{{item.num}}</view>
+      <view class="gua-symbol">
+        <view wx:for="{{item.yao}}" wx:for-item="y" wx:key="*this" class="mini-yao {{y===1?'yang':'yin'}}">
+          <view wx:if="{{y===1}}" class="yao-line yang"></view>
+          <view wx:else class="yao-yin">
+            <view class="yao-line yin-left"></view>
+            <view class="yao-line yin-right"></view>
+          </view>
+        </view>
+      </view>
+      <view class="gua-name">{{item.shortName}}</view>
+      <view class="gua-full-name">{{item.name}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{guaList.length === 0}}" class="empty">暂无匹配象象</view>
+</view>

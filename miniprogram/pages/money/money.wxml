@@ -1,0 +1,169 @@
+<view class="money-page">
+
+  <!-- Step 1: 输入问题 -->
+  <view class="step-panel" wx:if="{{step === 1}}">
+    <view class="page-title">六层象意</view>
+    <view class="page-desc">心念专一，默想所问之事</view>
+
+    <view class="form-card">
+      <view class="form-label">今日所问</view>
+      <textarea class="question-input" placeholder="请输入今天想聊点什么..." placeholder-class="ph" value="{{question}}" bindinput="onQuestionInput" maxlength="100" />
+    </view>
+
+    <view class="form-card">
+      <view class="form-label">探索方向</view>
+      <view class="category-grid">
+        <view class="category-tag {{selectedCategory === item.key ? 'active' : ''}}" wx:for="{{categories}}" wx:key="key" data-key="{{item.key}}" bindtap="selectCategory">{{item.name}}</view>
+      </view>
+    </view>
+
+    <button class="btn-primary" bindtap="startShake">开始摇象</button>
+  </view>
+
+  <!-- Step 2: 摇象中 -->
+  <view class="step-panel" wx:if="{{step === 2}}">
+    <view class="shake-title">{{shakeText}}</view>
+    <view class="shaking-coins">
+      <view class="coin-row {{item.filled ? 'filled' : ''}}" wx:for="{{coinSlots}}" wx:key="index">
+        <view class="coin-pos">{{item.pos}}</view>
+        <view class="coin-faces">
+          <view class="mini-coin {{coin.cls}}" wx:for="{{item.coins}}" wx:for-item="coin" wx:key="*this">{{coin.text}}</view>
+        </view>
+        <view class="yao-label-cell {{item.yaoClass}}">{{item.yaoLabel}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Step 3: 结果 -->
+  <view class="step-panel" wx:if="{{step === 3}}">
+    <!-- 象画 -->
+    <view class="gua-drawing">
+      <view class="gua-line-wrap" wx:for="{{reversedSlots}}" wx:key="pos">
+        <view class="gua-line">
+          <view wx:if="{{item.yaoClass === 'shao-yang' || item.yaoClass === 'old-yang'}}" class="yang-line"></view>
+          <view wx:else class="yin-line">
+            <view class="yin-seg"></view>
+            <view class="yin-gap"></view>
+            <view class="yin-seg"></view>
+          </view>
+          <view wx:if="{{item.yaoClass === 'old-yang'}}" class="change-mark yang-mark">○</view>
+          <view wx:if="{{item.yaoClass === 'old-yin'}}" class="change-mark yin-mark">×</view>
+        </view>
+        <view class="gua-line-label">{{item.pos}}</view>
+      </view>
+    </view>
+
+    <!-- 象名 -->
+    <view class="gua-name-card">
+      <view class="gua-name">{{result.gua.shortName}}</view>
+      <view class="gua-number">第{{result.gua.id}}象 · {{result.gua.name}}</view>
+    </view>
+
+    <!-- 铜钱摘要 -->
+    <view class="coin-summary">
+      <view class="coin-summary-row" wx:for="{{reversedSlots}}" wx:key="pos">
+        <view class="cs-pos">{{item.pos}}</view>
+        <view class="cs-coins">
+          <view class="mini-coin {{coin.cls}}" wx:for="{{item.coins}}" wx:for-item="coin" wx:key="*this">{{coin.text}}</view>
+        </view>
+        <view class="cs-label {{item.yaoClass}}">{{item.yaoLabel}}</view>
+      </view>
+    </view>
+
+    <!-- 吉凶横幅 -->
+    <view class="fortune-banner fb-{{result.gua.levelClass}}">
+      <view class="fb-emoji">{{fortuneEmoji}}</view>
+      <view class="fb-level">{{fortuneLevel}}</view>
+      <view class="fb-desc">{{fortuneDesc}}</view>
+    </view>
+
+    <!-- 变象注释 -->
+    <view wx:if="{{changedNote}}" class="changed-note">{{changedNote}}</view>
+
+    <!-- Tab切换 -->
+    <view class="tab-segmenter">
+      <view class="tab-item {{currentTab === 'interpret' ? 'active' : ''}}" data-tab="interpret" bindtap="switchTab">象图直断</view>
+      <view class="tab-item {{currentTab === 'detail' ? 'active' : ''}}" data-tab="detail" bindtap="switchTab">易理解析</view>
+      <view class="tab-item {{currentTab === 'original' ? 'active' : ''}}" data-tab="original" bindtap="switchTab">原文</view>
+    </view>
+
+    <!-- Tab内容 -->
+    <view class="tab-content">
+
+      <!-- 象图直断 -->
+      <block wx:if="{{currentTab === 'interpret'}}">
+        <view wx:if="{{imageInterps.length > 0}}" class="image-section">
+          <view class="section-label">象图直断</view>
+          <view class="interp-grid">
+            <view class="interp-item {{item.highlight ? (item.bad ? 'hl-bad' : 'hl-good') : 'dim'}}" wx:for="{{imageInterps}}" wx:key="text">
+              <view class="interp-icon">{{item.icon}}</view>
+              <view class="interp-text">{{item.text}}</view>
+            </view>
+          </view>
+        </view>
+
+        <view class="gua-brief-card">
+          <view class="brief-label">象意简述</view>
+          <view class="brief-text">{{guaBrief}}</view>
+        </view>
+
+        <view class="advice-card">
+          <view class="advice-label">行动建议</view>
+          <view class="advice-text">{{actionAdvice}}</view>
+        </view>
+
+        <view wx:if="{{changingLines.length > 0}}" class="changing-section">
+          <view class="section-label">动爻解读 · {{changingNamesStr}}</view>
+          <view class="changing-item" wx:for="{{changingLines}}" wx:key="name">
+            <view class="cl-badge">{{item.name}}</view>
+            <view class="cl-text">
+              <view class="cl-ci">{{item.text}}</view>
+              <view class="cl-meaning">{{item.meaning}}</view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 易理解析 -->
+      <block wx:if="{{currentTab === 'detail'}}">
+        <view class="yili-section">
+          <view class="section-label">{{result.gua.shortName}} · 易理</view>
+          <view class="yili-core">{{result.gua.coreMeaning}}</view>
+        </view>
+
+        <view wx:if="{{result.hasChanging && result.changedGua}}" class="changed-yili">
+          <view class="changed-title">变象 · {{result.changedGua.shortName}}</view>
+          <view class="yili-xiang">{{result.changedGua.coreMeaning}}</view>
+        </view>
+      </block>
+
+      <!-- 原文 -->
+      <block wx:if="{{currentTab === 'original'}}">
+        <view class="orig-section">
+          <view class="orig-title">象辞</view>
+          <view class="orig-guaci">{{result.gua.guaCi}}</view>
+          <view wx:if="{{result.gua.coreMeaning}}" class="orig-body">{{result.gua.coreMeaning}}</view>
+        </view>
+
+        <view wx:if="{{result.gua.yaoCi}}" class="orig-section">
+          <view class="orig-title">爻辞</view>
+          <view class="orig-yao-list">
+            <view class="orig-yao {{result.changingYao[index] ? 'changing' : ''}}" wx:for="{{result.gua.yaoCi}}" wx:key="text">
+              <view class="orig-yao-name">{{item.name}}</view>
+              <view class="orig-yao-text">{{item.text}}</view>
+              <view wx:if="{{result.changingYao[index]}}" class="orig-yao-change">动</view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="result-actions">
+      <button class="btn-primary btn-small" bindtap="again">再来一次</button>
+      <button class="btn-secondary" bindtap="goBack">返回</button>
+    </view>
+  </view>
+
+</view>

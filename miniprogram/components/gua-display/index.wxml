@@ -1,0 +1,18 @@
+<view class="gua-display">
+  <block wx:for="{{[5,4,3,2,1,0]}}" wx:key="*this">
+    <view class="gua-yao-line {{changingYao[item] ? 'changing' : ''}}">
+      <view wx:if="{{showLabels}}" class="gua-yao-label">{{yaoLabels[item]}}</view>
+      <block wx:if="{{yao[item] === 1}}">
+        <view class="gua-yao-yang {{changingYao[item] ? 'changing' : ''}}"></view>
+        <view wx:if="{{changingYao[item]}}" class="changing-mark">○</view>
+      </block>
+      <block wx:else>
+        <view class="gua-yao-yin {{changingYao[item] ? 'changing' : ''}}">
+          <view class="gua-yao-yin-half"></view>
+          <view class="gua-yao-yin-half"></view>
+        </view>
+        <view wx:if="{{changingYao[item]}}" class="changing-mark">×</view>
+      </block>
+    </view>
+  </block>
+</view>

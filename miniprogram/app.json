@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/money/money",
+    "pages/liuren/liuren",
+    "pages/library/library",
+    "pages/records/records",
+    "pages/guide/guide",
+    "pages/gua-detail/gua-detail"
+  ],
+  "window": {
+    "backgroundColor": "#0a0e1a",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#0a0e1a",
+    "navigationBarTitleText": "天纪研习",
+    "navigationBarTextStyle": "white",
+    "backgroundColorTop": "#0a0e1a",
+    "backgroundColorBottom": "#0a0e1a",
+    "enablePullDownRefresh": false,
+    "backgroundColorContent": "#0a0e1a"
+  },
+  "tabBar": {
+    "color": "#8892b0",
+    "selectedColor": "#00f5ff",
+    "backgroundColor": "#0d1220",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/home/home", "text": "主页", "iconPath": "images/icons/home.png", "selectedIconPath": "images/icons/home-active.png" },
+      { "pagePath": "pages/library/library", "text": "学习库", "iconPath": "images/icons/business.png", "selectedIconPath": "images/icons/business-active.png" },
+      { "pagePath": "pages/records/records", "text": "学习记录", "iconPath": "images/icons/examples.png", "selectedIconPath": "images/icons/examples-active.png" },
+      { "pagePath": "pages/guide/guide", "text": "说明", "iconPath": "images/icons/usercenter.png", "selectedIconPath": "images/icons/usercenter-active.png" }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

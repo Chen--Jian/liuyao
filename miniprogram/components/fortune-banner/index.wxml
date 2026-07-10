@@ -1,0 +1,7 @@
+<view class="fortune-banner {{levelClass}}">
+  <view class="fortune-emoji">{{emoji}}</view>
+  <view class="fortune-text">
+    <view class="fortune-level">{{level}}</view>
+    <view class="fortune-desc">{{desc}}</view>
+  </view>
+</view>

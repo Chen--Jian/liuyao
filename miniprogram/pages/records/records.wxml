@@ -1,0 +1,35 @@
+<!--pages/records/records.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="count">共 {{records.length}} 条学习记录</text>
+    <text wx:if="{{records.length > 0}}" class="clear-btn" bindtap="onClearAll">清空</text>
+  </view>
+
+  <view wx:if="{{!hasLoaded}}" class="records-skeleton">
+    <view class="skeleton-card" wx:for="{{[1,2,3]}}" wx:key="*this">
+      <view class="skeleton-line skeleton-short"></view>
+      <view class="skeleton-line skeleton-long"></view>
+      <view class="skeleton-line skeleton-mid"></view>
+    </view>
+  </view>
+
+  <view wx:elif="{{records.length === 0}}" class="empty">
+    <view class="empty-icon">📐</view>
+    <view class="empty-text">暂无学习记录</view>
+  </view>
+
+  <block wx:else>
+    <view wx:for="{{records}}" wx:key="id" class="record-card">
+      <view class="record-header" bindtap="goDetail" data-index="{{index}}">
+        <view class="record-type type-{{item.type}}">{{item.typeLabel}}</view>
+        <view class="record-time">{{item.timeStr}}</view>
+      </view>
+      <view class="record-question">{{item.question}}</view>
+      <view class="record-result" bindtap="goDetail" data-index="{{index}}">
+        <text class="result-label">{{item.resultLabel}}</text>
+        <text wx:if="{{item.fortune}}" class="result-fortune">{{item.fortune}}</text>
+      </view>
+      <view class="record-delete" bindtap="onDelete" data-index="{{index}}">删除</view>
+    </view>
+  </block>
+</view>

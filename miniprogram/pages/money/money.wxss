@@ -1,0 +1,322 @@
+.money-page {
+  width: 100%;
+  padding: 24rpx;
+  min-height: 100vh;
+  height: 100%;
+  box-sizing: border-box;
+  background: #0a0e1a;
+  overflow-x: hidden;
+}
+
+.step-panel { animation: fadeIn 0.3s ease-out; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-title {
+  font-size: 52rpx; font-weight: 700; color: #e6f1ff;
+  text-align: center; margin-top: 10rpx;
+  text-shadow: 0 0 40rpx rgba(0,245,255,0.3);
+}
+.page-desc {
+  font-size: 24rpx; color: #8892b0; text-align: center;
+  margin-top: 10rpx; margin-bottom: 32rpx;
+}
+
+/* ===== Step 1 ===== */
+.form-card {
+  background: rgba(13,22,40,0.85);
+  border: 1rpx solid rgba(0,245,255,0.15);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+.form-label { font-size: 28rpx; color: #00f5ff; font-weight: 600; margin-bottom: 16rpx; }
+
+.question-input {
+  width: 100%; background: rgba(10,14,26,0.8);
+  border: 1rpx solid rgba(0,245,255,0.2); border-radius: 12rpx;
+  padding: 20rpx; color: #e6f1ff; font-size: 28rpx;
+  min-height: 120rpx; box-sizing: border-box;
+}
+
+.category-grid { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.category-tag {
+  padding: 14rpx 28rpx; border-radius: 30rpx;
+  border: 1rpx solid rgba(0,245,255,0.2);
+  color: #8892b0; font-size: 26rpx;
+}
+.category-tag.active {
+  background: linear-gradient(135deg, #00f5ff, #bf00ff);
+  color: #ffffff; border-color: transparent;
+}
+
+/* 按钮 */
+.btn-primary {
+  width: 100%; height: 96rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 34rpx; border-radius: 48rpx;
+  background: linear-gradient(135deg, #00f5ff, #0099cc);
+  color: #0a0e1a; font-weight: 700; border: none;
+  margin-top: 40rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0,245,255,0.3);
+}
+.btn-primary.btn-small { height: 88rpx; font-size: 30rpx; margin-top: 0; width: auto; }
+
+.btn-secondary {
+  height: 88rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30rpx; border-radius: 44rpx;
+  background: rgba(0,245,255,0.1);
+  color: #00f5ff; font-weight: 600;
+  border: 2rpx solid rgba(0,245,255,0.4);
+}
+
+/* ===== Step 2 摇象 ===== */
+.shake-title {
+  text-align: center; font-size: 36rpx; color: #ffd700;
+  margin: 60rpx 0 32rpx;
+}
+.shaking-coins {
+  display: flex; flex-direction: column-reverse;
+  gap: 14rpx; padding: 20rpx;
+}
+.coin-row {
+  display: flex; align-items: center; gap: 16rpx;
+  padding: 14rpx 20rpx;
+  border: 1rpx dashed rgba(0,245,255,0.2);
+  border-radius: 12rpx; opacity: 0.3;
+}
+.coin-row.filled {
+  opacity: 1; border-style: solid;
+  animation: coinDrop 0.4s ease-out;
+}
+@keyframes coinDrop {
+  0% { transform: translateY(-20rpx); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.coin-pos { width: 44rpx; color: #8892b0; font-size: 24rpx; }
+.coin-faces, .cs-coins { display: flex; gap: 10rpx; flex: 1; }
+
+.mini-coin {
+  width: 48rpx; height: 48rpx; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22rpx; font-weight: bold; border: 1.5rpx solid;
+}
+.mini-coin.bei { color: #00f5ff; border-color: #00f5ff; background: rgba(0,245,255,0.1); }
+.mini-coin.zi { color: #bf00ff; border-color: #bf00ff; background: rgba(191,0,255,0.1); }
+
+/* 爻标签 - 固定宽度110rpx确保老阳/老阴和少阳/少阴宽度一致 */
+.yao-label-cell, .cs-label {
+  font-size: 24rpx; font-weight: bold;
+  padding: 6rpx 0; border-radius: 6rpx;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 110rpx;
+  flex-shrink: 0;
+  text-align: center;
+  box-sizing: border-box;
+}
+.shao-yang { color: #00f5ff; background: rgba(0,245,255,0.12); border: 1rpx solid rgba(0,245,255,0.25); }
+.shao-yin { color: #e040fb; background: rgba(224,64,251,0.12); border: 1rpx solid rgba(224,64,251,0.25); }
+.old-yang {
+  color: #ff6b35;
+  background: linear-gradient(135deg, rgba(255,107,53,0.15), rgba(255,165,0,0.1));
+  border: 1rpx solid rgba(255,107,53,0.4);
+  animation: pulseOldYang 1.5s infinite;
+}
+.old-yin {
+  color: #e91e63;
+  background: linear-gradient(135deg, rgba(233,30,99,0.15), rgba(156,39,176,0.1));
+  border: 1rpx solid rgba(233,30,99,0.4);
+  animation: pulseOldYin 1.5s infinite;
+}
+@keyframes pulseOldYang {
+  0%, 100% { box-shadow: 0 0 4rpx rgba(255,107,53,0.3); }
+  50% { box-shadow: 0 0 16rpx rgba(255,107,53,0.6); }
+}
+@keyframes pulseOldYin {
+  0%, 100% { box-shadow: 0 0 4rpx rgba(233,30,99,0.3); }
+  50% { box-shadow: 0 0 16rpx rgba(233,30,99,0.6); }
+}
+
+/* ===== Step 3 结果 ===== */
+/* 象画 */
+.gua-drawing {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 14rpx; padding: 24rpx 50rpx 16rpx;
+}
+.gua-line-wrap { display: flex; align-items: center; gap: 16rpx; }
+.gua-line {
+  position: relative; width: 280rpx; height: 24rpx;
+  display: flex; align-items: center;
+}
+/* 阳爻 - 金色实线 */
+.yang-line {
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, #d4a017, #ffd700, #d4a017);
+  border-radius: 4rpx;
+  box-shadow: 0 0 8rpx rgba(255,215,0,0.3);
+}
+/* 阴爻 - 紫色断线 */
+.yin-line {
+  display: flex; width: 100%; height: 100%;
+}
+.yin-seg {
+  flex: 1;
+  background: linear-gradient(90deg, #9c27b0, #e040fb, #9c27b0);
+  border-radius: 4rpx;
+  box-shadow: 0 0 8rpx rgba(224,64,251,0.3);
+}
+.yin-gap { width: 48rpx; flex-shrink: 0; }
+
+/* 动爻标记 - 放在爻线左侧，避免遮挡右侧爻位文字 */
+.change-mark {
+  position: absolute; left: -44rpx; top: 50%;
+  transform: translateY(-50%);
+  width: 32rpx; height: 32rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24rpx; font-weight: bold;
+  z-index: 2;
+}
+.yang-mark {
+  color: #ff6b35;
+  border: 2rpx solid #ff6b35;
+  background: #0a0e1a;
+  border-radius: 50%;
+}
+.yin-mark {
+  color: #e91e63;
+  font-size: 26rpx;
+  font-weight: bold;
+  text-shadow: 0 0 6rpx rgba(233,30,99,0.6);
+  background: #0a0e1a;
+  border-radius: 4rpx;
+}
+.gua-line-label { font-size: 22rpx; color: #8892b0; width: 36rpx; text-align: right; flex-shrink: 0; }
+
+/* 象名 */
+.gua-name-card { text-align: center; margin: 8rpx 0 20rpx; }
+.gua-name { font-size: 48rpx; font-weight: bold; color: #ffd700; }
+.gua-number { font-size: 24rpx; color: #8892b0; margin-top: 6rpx; }
+
+/* 铜钱摘要 */
+.coin-summary {
+  background: rgba(255,255,255,0.02);
+  border: 1rpx solid rgba(0,245,255,0.15);
+  border-radius: 16rpx; padding: 16rpx 20rpx; margin: 16rpx 0;
+}
+.coin-summary-row {
+  display: flex; align-items: center; gap: 12rpx;
+  padding: 10rpx 0;
+}
+.cs-pos { width: 36rpx; color: #8892b0; font-size: 24rpx; flex-shrink: 0; }
+.coin-faces .mini-coin, .cs-coins .mini-coin { flex-shrink: 0; }
+
+/* 吉凶横幅 */
+.fortune-banner {
+  display: flex; align-items: center; gap: 16rpx;
+  padding: 24rpx; border-radius: 16rpx; margin-bottom: 20rpx;
+}
+.fb-level-daji { background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(255,215,0,0.05)); border: 1rpx solid rgba(255,215,0,0.4); }
+.fb-level-ji { background: linear-gradient(135deg, rgba(0,255,136,0.15), rgba(0,255,136,0.05)); border: 1rpx solid rgba(0,255,136,0.4); }
+.fb-level-ping { background: linear-gradient(135deg, rgba(0,245,255,0.15), rgba(0,245,255,0.05)); border: 1rpx solid rgba(0,245,255,0.4); }
+.fb-level-xiong, .fb-level-daxiong { background: linear-gradient(135deg, rgba(255,71,87,0.15), rgba(255,71,87,0.05)); border: 1rpx solid rgba(255,71,87,0.4); }
+.fb-emoji { font-size: 48rpx; }
+.fb-level { font-size: 36rpx; font-weight: bold; }
+.fb-level-daji .fb-level { color: #ffd700; }
+.fb-level-ji .fb-level { color: #00ff88; }
+.fb-level-ping .fb-level { color: #00f5ff; }
+.fb-level-xiong .fb-level, .fb-level-daxiong .fb-level { color: #ff4757; }
+.fb-desc { font-size: 24rpx; color: #8892b0; margin-left: auto; }
+
+/* Tab */
+.tab-segmenter {
+  display: flex; background: rgba(13,22,40,0.9);
+  border-radius: 12rpx; padding: 6rpx; margin: 24rpx 0 20rpx;
+}
+.tab-item {
+  flex: 1; text-align: center; padding: 18rpx 0;
+  font-size: 28rpx; color: #8892b0; border-radius: 10rpx;
+}
+.tab-item.active {
+  background: linear-gradient(135deg, #00f5ff, #bf00ff);
+  color: #ffffff; font-weight: bold;
+}
+.tab-content { animation: fadeIn 0.3s ease-out; }
+
+/* 内容卡片 */
+.changed-note {
+  padding: 20rpx; background: rgba(0,255,136,0.08);
+  border: 1rpx solid rgba(0,255,136,0.3); border-radius: 12rpx;
+  color: #00ff88; font-size: 28rpx; margin-bottom: 20rpx; line-height: 1.6;
+}
+.gua-brief-card, .advice-card, .changing-section, .image-section,
+.yili-section, .changed-yili, .orig-section {
+  background: rgba(13,22,40,0.8);
+  border: 1rpx solid rgba(0,245,255,0.15);
+  border-radius: 16rpx; padding: 24rpx; margin-bottom: 20rpx;
+}
+.brief-label, .advice-label, .section-label {
+  font-size: 28rpx; font-weight: bold; margin-bottom: 14rpx; color: #e6f1ff;
+}
+.brief-text, .advice-text { font-size: 28rpx; color: #ccd6f6; line-height: 1.8; }
+
+/* 动爻解读 */
+.changing-item {
+  display: flex; align-items: flex-start; gap: 16rpx;
+  padding: 20rpx 0; border-bottom: 1rpx solid rgba(255,255,255,0.05);
+}
+.changing-item:last-child { border-bottom: none; }
+.cl-badge {
+  padding: 8rpx 16rpx; color: #ffd700;
+  border-radius: 8rpx; font-size: 24rpx; font-weight: bold;
+  white-space: nowrap; flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(255,215,0,0.1));
+  border: 1rpx solid rgba(255,107,53,0.3);
+  margin-top: 2rpx;
+}
+.cl-text { font-size: 28rpx; color: #ccd6f6; line-height: 1.7; flex: 1; }
+.cl-ci { margin-bottom: 6rpx; color: #e6f1ff; }
+.cl-meaning { color: #a8b2d1; font-size: 26rpx; }
+
+/* 象图直断 */
+.interp-grid { display: flex; flex-direction: column; gap: 12rpx; }
+.interp-item {
+  display: flex; align-items: flex-start; gap: 16rpx;
+  padding: 18rpx; border-radius: 12rpx; font-size: 28rpx;
+}
+.interp-item.hl-good { background: rgba(0,255,136,0.1); border: 1rpx solid rgba(0,255,136,0.3); }
+.interp-item.hl-bad { background: rgba(255,71,87,0.1); border: 1rpx solid rgba(255,71,87,0.3); }
+.interp-item.dim { opacity: 0.35; }
+.interp-icon { font-size: 36rpx; flex-shrink: 0; line-height: 1.4; }
+.interp-text { line-height: 1.6; color: #ccd6f6; flex: 1; }
+
+/* 详解 & 原文 */
+.yili-core { font-size: 28rpx; color: #ccd6f6; line-height: 1.8; }
+.yili-xiang { font-size: 28rpx; color: #ccd6f6; line-height: 1.8; }
+.changed-title { font-size: 28rpx; font-weight: bold; color: #00f5ff; margin-bottom: 14rpx; }
+.orig-title { font-size: 28rpx; font-weight: bold; color: #ffd700; margin-bottom: 14rpx; }
+.orig-guaci { font-size: 32rpx; color: #e6f1ff; line-height: 1.7; }
+.orig-body { font-size: 26rpx; color: #a8b2d1; line-height: 1.9; }
+.orig-yao-list { display: flex; flex-direction: column; gap: 10rpx; }
+.orig-yao {
+  display: flex; align-items: flex-start; gap: 12rpx;
+  padding: 14rpx; border-radius: 8rpx; font-size: 28rpx; color: #ccd6f6;
+}
+.orig-yao.changing {
+  background: rgba(255,107,53,0.08);
+  border-left: 3rpx solid #ff6b35;
+}
+.orig-yao-name { width: 60rpx; color: #00f5ff; font-weight: bold; flex-shrink: 0; }
+.orig-yao-text { flex: 1; line-height: 1.6; }
+.orig-yao-change { color: #ff6b35; font-size: 24rpx; font-weight: bold; }
+
+/* 结果按钮 */
+.result-actions {
+  display: flex; gap: 24rpx; margin-top: 40rpx;
+  padding-bottom: 60rpx; justify-content: center;
+}
+.result-actions .btn-secondary,
+.result-actions .btn-primary { flex: 1; }
+.result-actions .btn-primary.btn-small { width: auto; }

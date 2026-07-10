@@ -1,0 +1,75 @@
+.fortune-banner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24rpx;
+  padding: 32rpx;
+  border-radius: 20rpx;
+  margin: 24rpx 0;
+  border: 2rpx solid;
+}
+
+.fortune-emoji {
+  font-size: 80rpx;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.fortune-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.fortune-level {
+  font-size: 56rpx;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.fortune-desc {
+  font-size: 28rpx;
+  opacity: 0.8;
+  margin-top: 8rpx;
+  line-height: 1.4;
+}
+
+/* 大吉 - 金色 */
+.fortune-banner.daji {
+  background: linear-gradient(135deg, #1a1500, #2a2000);
+  border-color: #ffd700;
+  color: #ffd700;
+  box-shadow: 0 0 20rpx rgba(255, 215, 0, 0.3);
+}
+
+/* 吉 - 绿色 */
+.fortune-banner.ji {
+  background: linear-gradient(135deg, #002a15, #003a20);
+  border-color: #00e676;
+  color: #00e676;
+  box-shadow: 0 0 20rpx rgba(0, 230, 118, 0.3);
+}
+
+/* 平 - 青色 */
+.fortune-banner.ping {
+  background: linear-gradient(135deg, #001a2a, #002a3a);
+  border-color: #00e5ff;
+  color: #00e5ff;
+  box-shadow: 0 0 20rpx rgba(0, 229, 255, 0.3);
+}
+
+/* 凶 - 红色 */
+.fortune-banner.xiong {
+  background: linear-gradient(135deg, #2a0000, #3a0010);
+  border-color: #ff5252;
+  color: #ff5252;
+  box-shadow: 0 0 20rpx rgba(255, 82, 82, 0.3);
+}
+
+/* 大凶 - 深红 */
+.fortune-banner.daxiong {
+  background: linear-gradient(135deg, #1a0000, #2a0000);
+  border-color: #d50000;
+  color: #d50000;
+  box-shadow: 0 0 20rpx rgba(213, 0, 0, 0.4);
+}

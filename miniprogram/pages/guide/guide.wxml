@@ -1,0 +1,93 @@
+<!--pages/guide/guide.wxml-->
+<view class="container">
+  <view class="section">
+    <view class="section-title">探索原则</view>
+    <view class="section-content">
+      <view class="guide-item">
+        <view class="item-num">一</view>
+        <view class="item-text">心念专一：探索需心诚，心不定则象意难明</view>
+      </view>
+      <view class="guide-item">
+        <view class="item-num">二</view>
+        <view class="item-text">立意端正：问题需合于义理，违背道德之事不作判断</view>
+      </view>
+      <view class="guide-item">
+        <view class="item-num">三</view>
+        <view class="item-text">有问再观：无疑不问，心中确有疑惑方可探索</view>
+      </view>
+      <view class="guide-item">
+        <view class="item-num">四</view>
+        <view class="item-text">一事一观：一件事只看一次，反复追问则难以清明</view>
+      </view>
+      <view class="guide-item">
+        <view class="item-num">五</view>
+        <view class="item-text">事不过三：每日探索不超过三次，多则心乱</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">六层象意说明</view>
+    <view class="section-content">
+      <view class="text-block">使用三枚铜钱（或硬币），有字的一面为"字"（阴），无字的一面为"背"（阳）。</view>
+      <view class="text-block">三枚铜钱摇六次，从下往上依次记录每爻结果，组成一个完整的象意结构。</view>
+      <view class="yao-rules">
+        <view class="rule-item"><text class="rule-bei">三字(三背)</text><text class="rule-arrow">→</text><text class="rule-yao old-yang">老阳 ○（动爻）</text></view>
+        <view class="rule-item"><text class="rule-zi">三字(三字)</text><text class="rule-arrow">→</text><text class="rule-yao old-yin">老阴 ×（动爻）</text></view>
+        <view class="rule-item"><text class="rule-bei">两背一字</text><text class="rule-arrow">→</text><text class="rule-yao shao-yin">少阴</text></view>
+        <view class="rule-item"><text class="rule-zi">两字一背</text><text class="rule-arrow">→</text><text class="rule-yao shao-yang">少阳</text></view>
+      </view>
+      <view class="text-block">老阳、老阴为动爻，会变为少阴、少阳，产生变象。解象时以本象为主，变象为辅。</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">六壬小助手说明</view>
+    <view class="section-content">
+      <view class="text-block">六壬小助手是一种快速简便的探索方法，以月、日、时辰推算六宫吉凶。</view>
+      <view class="liuren-palaces">
+        <view class="palace-item daan">
+          <view class="palace-name">大安</view>
+          <view class="palace-fortune">大吉</view>
+          <view class="palace-desc">事事安康，失物在屋</view>
+        </view>
+        <view class="palace-item chiliu">
+          <view class="palace-name">留连</view>
+          <view class="palace-fortune">小凶</view>
+          <view class="palace-desc">事有阻滞，缓则为吉</view>
+        </view>
+        <view class="palace-item suxi">
+          <view class="palace-name">速喜</view>
+          <view class="palace-fortune">大吉</view>
+          <view class="palace-desc">喜事临门，失物速见</view>
+        </view>
+        <view class="palace-item chikou">
+          <view class="palace-name">赤口</view>
+          <view class="palace-fortune">大凶</view>
+          <view class="palace-desc">口舌是非，官讼破财</view>
+        </view>
+        <view class="palace-item xiaoji">
+          <view class="palace-name">小吉</view>
+          <view class="palace-fortune">小吉</view>
+          <view class="palace-desc">小事可成，待人和合</view>
+        </view>
+        <view class="palace-item kongwang">
+          <view class="palace-name">空亡</view>
+          <view class="palace-fortune">大凶</view>
+          <view class="palace-desc">诸事不利，阴人作祟</view>
+        </view>
+      </view>
+      <view class="text-block">推算方法：从大安起正月，月上起日，日上起时，落宫即为结果。</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">免责声明</view>
+    <view class="section-content">
+      <view class="text-block">本应用仅供学习研究易经文化使用，探索结果仅供参考，不构成任何决策建议。</view>
+      <view class="text-block">命运掌握在自己手中，积善之家必有余庆，积不善之家必有余殃。</view>
+    </view>
+  </view>
+
+  <view class="footer">天纪研习 · 基于倪海厦先生天纪内容整理</view>
+</view>

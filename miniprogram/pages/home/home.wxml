@@ -1,0 +1,86 @@
+<view class="home-container">
+  <view class="starfield"></view>
+
+  <view class="today-card" hidden="{{!todayInfo}}">
+    <view class="today-mark">↑</view>
+    <view class="today-head">
+      <text class="solar-date">{{todayInfo.solarText}}</text>
+      <text class="lunar-text">{{todayInfo.lunarMonth}}</text>
+      <text class="lunar-text strong">{{todayInfo.lunarDay}}</text>
+    </view>
+    <view class="stem-row">
+      <text class="stem-pill" wx:for="{{todayInfo.ganzhiTags}}" wx:key="*this">{{item}}</text>
+    </view>
+
+    <view class="almanac-section good">
+      <view class="section-head">
+        <view class="section-label">宜</view>
+        <view class="action-pill expand-btn" bindtap="toggleGoodExpanded">{{goodExpanded ? '收起' : '全部'}}</view>
+      </view>
+      <view class="pill-row">
+        <text class="action-pill" wx:for="{{goodExpanded ? todayInfo.goodAllActions : todayInfo.goodActions}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="almanac-section avoid">
+      <view class="section-head">
+        <view class="section-label">忌</view>
+        <view class="action-pill expand-btn" bindtap="toggleAvoidExpanded">{{avoidExpanded ? '收起' : '全部'}}</view>
+      </view>
+      <view class="pill-row">
+        <text class="action-pill" wx:for="{{avoidExpanded ? todayInfo.avoidAllActions : todayInfo.avoidActions}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="almanac-line">
+      <text class="line-title">节气</text>
+      <text class="line-main">{{todayInfo.solarTerm.current}}</text>
+      <text class="line-arrow">→</text>
+      <text class="line-sub">{{todayInfo.solarTerm.next}}</text>
+    </view>
+
+    <view class="almanac-line last">
+      <text class="line-title">吉神方位</text>
+      <text class="direction-pill" wx:for="{{todayInfo.directions}}" wx:key="name">{{item.name}} {{item.value}}</text>
+    </view>
+  </view>
+
+  <view class="hero">
+    <view class="hero-sub">本小程序仅供传统易学文化研究，基于《周易》经典文本进行展示。所有内容均来源于古籍文献，不涉及任何封建迷信、命运预测或决策指导。请理性看待，切勿沉迷。</view>
+  </view>
+
+  <view class="daily-section">
+    <view class="daily-count" wx:if="{{dailyLimit}}">
+      <text>今日已用实数 {{dailyCount}}/3次</text>
+    </view>
+    <view class="daily-count unlimited" wx:else>
+      <text>不限次数</text>
+    </view>
+    <view class="limit-switch">
+      <switch checked="{{dailyLimit}}" bindchange="toggleLimit" color="#00f5ff" />
+      <text class="switch-label">每日限3次</text>
+    </view>
+  </view>
+
+  <view class="method-cards">
+    <view class="method-card" bindtap="goMoney">
+      <view class="mc-icon">🪙</view>
+      <view class="mc-info">
+        <view class="mc-name">六爻模拟</view>
+      </view>
+      <view class="mc-arrow">›</view>
+    </view>
+    <view class="method-card" bindtap="goLiuren">
+      <view class="mc-icon">☯</view>
+      <view class="mc-info">
+        <view class="mc-name">六壬模拟</view>
+      </view>
+      <view class="mc-arrow">›</view>
+    </view>
+  </view>
+
+  <view class="footer-quote">
+    <text>大人虎变，未观有孚</text>
+    <text class="quote-src">——《周易·革象》</text>
+  </view>
+</view>

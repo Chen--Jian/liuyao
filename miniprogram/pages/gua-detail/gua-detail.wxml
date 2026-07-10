@@ -1,0 +1,59 @@
+<view class="container" wx:if="{{gua}}">
+  <view class="gua-header">
+    <view class="gua-symbol-large">
+      <view wx:for="{{gua.yao}}" wx:for-item="y" wx:key="*this" class="yao-row" wx:for-index="yi">
+        <view wx:if="{{y===1}}" class="yao-bar yang-bar"></view>
+        <view wx:else class="yao-yin-wrap">
+          <view class="yao-bar yin-bar"></view>
+          <view class="yao-gap"></view>
+          <view class="yao-bar yin-bar"></view>
+        </view>
+      </view>
+    </view>
+    <view class="gua-info">
+      <view class="gua-num">第{{gua.id}}象</view>
+      <view class="gua-name-large">{{gua.name}}</view>
+      <view class="gua-fortune">{{gua.fortuneLevel}}</view>
+    </view>
+  </view>
+
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab==='original'?'active':''}}" bindtap="switchTab" data-tab="original">象辞</view>
+    <view class="tab-item {{currentTab==='tuan'?'active':''}}" bindtap="switchTab" data-tab="tuan">彖传</view>
+    <view class="tab-item {{currentTab==='xiang'?'active':''}}" bindtap="switchTab" data-tab="xiang">象传</view>
+    <view class="tab-item {{currentTab==='yi'?'active':''}}" bindtap="switchTab" data-tab="yi">义理</view>
+  </view>
+
+  <scroll-view class="content-area" scroll-y>
+    <view wx:if="{{currentTab==='original'}}" class="content-section">
+      <view class="content-title">象辞</view>
+      <view class="content-text gua-ci-text">{{gua.guaCi}}</view>
+      <view class="content-title yao-title">爻辞</view>
+      <view class="yao-list">
+        <view wx:for="{{gua.yaoCi}}" wx:key="pos" class="yao-ci-item">
+          <view class="yao-ci-label">{{item.pos}}</view>
+          <view class="yao-ci-text">{{item.text}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{currentTab==='tuan'}}" class="content-section">
+      <view class="content-title">彖曰</view>
+      <view class="content-text">{{gua.tuanZhuan}}</view>
+    </view>
+
+    <view wx:if="{{currentTab==='xiang'}}" class="content-section">
+      <view class="content-title">象曰</view>
+      <view class="content-text">{{gua.xiangZhuan}}</view>
+    </view>
+
+    <view wx:if="{{currentTab==='yi'}}" class="content-section">
+      <view class="content-title">核心义理</view>
+      <view class="content-text yi-text">{{gua.coreMeaning}}</view>
+      <view wx:if="{{gua.actionAdvice}}" class="advice-block">
+        <view class="content-title">行动建议</view>
+        <view class="content-text">{{gua.actionAdvice}}</view>
+      </view>
+    </view>
+  </scroll-view>
+</view>
