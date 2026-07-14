@@ -1,7 +1,10 @@
 <!--pages/records/records.wxml-->
-<view class="container">
+<view class="container star-page">
+  <view class="subpage-starfield" aria-hidden="true">
+    <view class="subpage-star star-a"></view><view class="subpage-star star-b"></view><view class="subpage-star star-c"></view><view class="subpage-star star-d"></view><view class="subpage-star star-e"></view><view class="subpage-star star-f"></view>
+  </view>
   <view class="header">
-    <text class="count">共 {{records.length}} 条学习记录</text>
+    <text class="count">共 {{records.length}} 条提问记录</text>
     <text wx:if="{{records.length > 0}}" class="clear-btn" bindtap="onClearAll">清空</text>
   </view>
 
@@ -15,7 +18,7 @@
 
   <view wx:elif="{{records.length === 0}}" class="empty">
     <view class="empty-icon">📐</view>
-    <view class="empty-text">暂无学习记录</view>
+    <view class="empty-text">暂无提问记录</view>
   </view>
 
   <block wx:else>

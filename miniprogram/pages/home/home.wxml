@@ -1,8 +1,17 @@
 <view class="home-container">
-  <view class="starfield"></view>
+  <view class="starfield" aria-hidden="true">
+    <view
+      wx:for="{{stars}}"
+      wx:key="id"
+      class="star star-{{item.size}}"
+      style="{{item.style}}"
+    ></view>
+  </view>
 
   <view class="today-card" hidden="{{!todayInfo}}">
-    <view class="today-mark">↑</view>
+    <view class="calendar-starfield" aria-hidden="true">
+      <view wx:for="{{calendarStars}}" wx:key="id" class="calendar-star" style="{{item.style}}"></view>
+    </view>
     <view class="today-head">
       <text class="solar-date">{{todayInfo.solarText}}</text>
       <text class="lunar-text">{{todayInfo.lunarMonth}}</text>
@@ -43,10 +52,23 @@
       <text class="line-title">吉神方位</text>
       <text class="direction-pill" wx:for="{{todayInfo.directions}}" wx:key="name">{{item.name}} {{item.value}}</text>
     </view>
+
+    <view class="wear-module">
+      <view class="wear-module-head"><text class="wear-element">{{todayInfo.wear.element}}</text><view><view class="wear-title">{{todayInfo.wear.element}}日 · 穿搭</view><view class="wear-subtitle">按日支生克取象 · 内容仅供参考</view></view></view>
+      <view class="wear-tabs"><view class="wear-tab {{wearTab === 'wear' ? 'active' : ''}}" data-tab="wear" bindtap="switchWearTab">穿搭</view><view class="wear-tab {{wearTab === 'jewelry' ? 'active' : ''}}" data-tab="jewelry" bindtap="switchWearTab">首饰</view><view class="wear-tab {{wearTab === 'direction' ? 'active' : ''}}" data-tab="direction" bindtap="switchWearTab">方位</view><view class="wear-tab {{wearTab === 'number' ? 'active' : ''}}" data-tab="number" bindtap="switchWearTab">数字</view></view>
+      <view wx:if="{{wearTab === 'wear'}}" class="wear-tier {{item.type}}" wx:for="{{todayInfo.wear.tiers}}" wx:key="label">
+        <text class="wear-tier-label">{{item.label}}</text>
+        <view class="wear-tier-copy"><view>{{item.text}}</view><text>{{item.desc}}</text></view>
+        <view class="wear-swatches"><view class="wear-swatch" wx:for="{{item.swatches}}" wx:for-item="swatch" wx:key="value" style="background-color: {{swatch.value}};"></view></view>
+      </view>
+      <view wx:if="{{wearTab === 'jewelry'}}" class="jewelry-panel"><view class="jewelry-head"><text>首饰搭配</text><text>以可见颜色为主</text></view><view class="jewelry-card {{item.type}}" wx:for="{{todayInfo.wear.jewelryCards}}" wx:key="title"><view class="jewelry-icon">{{item.icon}}</view><view class="jewelry-copy"><view>{{item.title}}</view><view class="jewelry-material"><text>材质：{{item.displayMaterial}}</text></view><view class="jewelry-material-measure" wx:for="{{item.materialOptions}}" wx:for-item="option" wx:key="*this">{{option}}</view><text>{{item.desc}}</text></view></view></view>
+      <view wx:if="{{wearTab === 'direction'}}" class="direction-panel"><view class="wear-content-head"><text>方位取象</text><text>不替代出行安全</text></view><view class="direction-compass {{todayInfo.wear.directionClass}}"><text class="compass-north">北</text><text class="compass-east">东</text><text class="compass-south">南</text><text class="compass-west">西</text><text class="compass-core">{{todayInfo.wear.element}}</text></view><view class="direction-card"><view class="direction-card-icon">{{todayInfo.wear.directionClass === 'north' ? '↑' : todayInfo.wear.directionClass === 'south' ? '↓' : todayInfo.wear.directionClass === 'west' ? '←' : todayInfo.wear.directionClass === 'east' ? '→' : '·'}}</view><view><view>{{todayInfo.wear.direction}}为{{todayInfo.wear.element}}之取象</view></view></view></view>
+      <view wx:if="{{wearTab === 'number'}}" class="number-panel"><view class="wear-content-head"><text>数字取象</text><text>后世河图数约定</text></view><view class="number-blocks"><view wx:for="{{todayInfo.wear.numberList}}" wx:key="*this">{{item}}</view></view><text class="number-description">{{todayInfo.wear.numbers}}常被配作{{todayInfo.wear.element}}的数象，可用于今日待办编号或视觉排版；不用于承诺号码、车牌或楼层的客观吉凶。</text></view>
+    </view>
   </view>
 
   <view class="hero">
-    <view class="hero-sub">本小程序仅供传统易学文化研究，基于《周易》经典文本进行展示。所有内容均来源于古籍文献，不涉及任何封建迷信、命运预测或决策指导。请理性看待，切勿沉迷。</view>
+    <view class="hero-sub">本小程序仅供传统文化研究，基于相关经典文本进行展示。所有内容均来源于古籍文献，不涉及任何封建迷信、命运预测或决策指导。请理性看待，切勿沉迷。</view>
   </view>
 
   <view class="daily-section">
@@ -66,14 +88,14 @@
     <view class="method-card" bindtap="goMoney">
       <view class="mc-icon">🪙</view>
       <view class="mc-info">
-        <view class="mc-name">六爻模拟</view>
+        <view class="mc-name">金钱趣味问答</view>
       </view>
       <view class="mc-arrow">›</view>
     </view>
     <view class="method-card" bindtap="goLiuren">
       <view class="mc-icon">☯</view>
       <view class="mc-info">
-        <view class="mc-name">六壬模拟</view>
+        <view class="mc-name">六壬趣味问答</view>
       </view>
       <view class="mc-arrow">›</view>
     </view>

@@ -2,6 +2,12 @@ const { getTodayKey } = require('./utils/storage.js');
 
 App({
   onLaunch: function() {
+    if (wx.cloud) {
+      wx.cloud.init({
+        env: 'cloud1-d8gevq48p42e19c7f',
+        traceUser: true
+      });
+    }
     // 全局设置深色背景，解决页面切换白闪
     try {
       wx.setBackgroundColor({

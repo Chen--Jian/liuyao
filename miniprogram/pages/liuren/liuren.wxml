@@ -1,19 +1,22 @@
 <!-- 六壬小助手 liuren.wxml -->
-<view class="page">
+<view class="page star-page">
+  <view class="subpage-starfield" aria-hidden="true">
+    <view class="subpage-star star-a"></view><view class="subpage-star star-b"></view><view class="subpage-star star-c"></view><view class="subpage-star star-d"></view><view class="subpage-star star-e"></view><view class="subpage-star star-f"></view>
+  </view>
 
   <!-- ========== 步骤1：输入问题和时间 ========== -->
   <view class="step-input" wx:if="{{step === 1}}">
-    <view class="page-title">六壬小助手</view>
-    <view class="page-desc">输入您的疑问与占时，推演六壬课盘吉凶</view>
+    <view class="page-title">六壬趣味问答</view>
+    <view class="page-desc">输入您想问的与当前时间，获得结果</view>
 
     <view class="form-card">
       <view class="form-label-row">
         <text class="form-label">您的疑问</text>
       </view>
-      <input class="question-input" value="{{question}}" bindinput="onQuestionInput" placeholder="请输入您要问的事情" confirm-type="done" />
+      <textarea class="question-input" placeholder="请输入今天想聊点什么..." placeholder-class="ph" value="{{question}}" bindinput="onQuestionInput" maxlength="100" />
 
       <view class="form-label-row">
-        <text class="form-label">占时</text>
+        <text class="form-label">问时</text>
       </view>
       <view class="cal-switch">
         <view class="switch-item {{calMode === 'lunar' ? 'active' : ''}}" bindtap="switchCal" data-mode="lunar">农历</view>
@@ -21,9 +24,9 @@
       </view>
 
       <view class="time-overview">
-        <view class="current-time">
+        <view class="current-time" bindtap="useCurrentTime">
           <view class="time-icon"></view>
-          <text class="time-text">当前占时</text>
+          <text class="time-text">点击获取当前时间</text>
         </view>
         <view class="time-main">{{timeSummary}}</view>
         <view class="time-sub">{{timeSubSummary}}</view>
@@ -59,7 +62,7 @@
       <view class="next-day-hint" wx:if="{{nextDayHint}}">亥时跨日，按次日推算</view>
     </view>
 
-    <button class="btn-primary" bindtap="startDivinate">开始推算</button>
+    <button class="btn-primary" bindtap="startDivinate">开始提问</button>
   </view>
 
   <!-- ========== 步骤2：显示结果 ========== -->

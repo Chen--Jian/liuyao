@@ -1,5 +1,38 @@
 <!--pages/guide/guide.wxml-->
-<view class="container">
+<view class="container star-page">
+  <view class="subpage-starfield" aria-hidden="true">
+    <view class="subpage-star star-a"></view><view class="subpage-star star-b"></view><view class="subpage-star star-c"></view><view class="subpage-star star-d"></view><view class="subpage-star star-e"></view><view class="subpage-star star-f"></view>
+  </view>
+  <view class="section">
+    <view class="section-title">页面与功能</view>
+    <view class="section-content">
+      <view class="guide-item">
+        <view class="item-num">一</view>
+        <view class="item-text">首页展示当天的公历、农历、干支、宜忌、节气与吉神方位；“宜”“忌”可展开查看全部内容。</view>
+      </view>
+      <view class="guide-item">
+        <view class="item-num">二</view>
+        <view class="item-text">首页的五行取象提供穿搭、首饰、方位、数字四个切换页，用于了解当日五行对应的传统文化信息。</view>
+      </view>
+      <view class="guide-item">
+        <view class="item-num">三</view>
+        <view class="item-text">首页可开启或关闭“每日限三次”。开启时，两种问答共用当天的三次额度；关闭后不限制次数。</view>
+      </view>
+      <view class="guide-item">
+        <view class="item-num">四</view>
+        <view class="item-text">金钱趣味问答支持综合、事业、财运、婚姻、健康、出行和失物方向；摇象后可查看象图直断、易理解析、原文、动爻与变卦提示。</view>
+      </view>
+      <view class="guide-item">
+        <view class="item-num">五</view>
+        <view class="item-text">六壬趣味问答可选择农历或公历；点击“获取当前时间”自动带入当前日期与时辰，也可手动调整。结果页展示落宫、推算过程、断语和行动建议。</view>
+      </view>
+      <view class="guide-item">
+        <view class="item-num">六</view>
+        <view class="item-text">提问记录保存在本机并按时间倒序显示，可逐条删除或清空。金钱趣味问答记录可进入卦象详情，查看卦辞、彖传、象传、义理与六爻爻辞；六壬记录当前仅保留结果摘要。</view>
+      </view>
+    </view>
+  </view>
+
   <view class="section">
     <view class="section-title">探索原则</view>
     <view class="section-content">
@@ -27,7 +60,7 @@
   </view>
 
   <view class="section">
-    <view class="section-title">六层象意说明</view>
+    <view class="section-title">金钱趣味问答说明</view>
     <view class="section-content">
       <view class="text-block">使用三枚铜钱（或硬币），有字的一面为"字"（阴），无字的一面为"背"（阳）。</view>
       <view class="text-block">三枚铜钱摇六次，从下往上依次记录每爻结果，组成一个完整的象意结构。</view>
@@ -42,9 +75,9 @@
   </view>
 
   <view class="section">
-    <view class="section-title">六壬小助手说明</view>
+    <view class="section-title">六壬趣味问答说明</view>
     <view class="section-content">
-      <view class="text-block">六壬小助手是一种快速简便的探索方法，以月、日、时辰推算六宫吉凶。</view>
+      <view class="text-block">六壬趣味问答是一种快速简便的探索方法，以月、日、时辰推算六宫吉凶。</view>
       <view class="liuren-palaces">
         <view class="palace-item daan">
           <view class="palace-name">大安</view>
@@ -89,5 +122,5 @@
     </view>
   </view>
 
-  <view class="footer">天纪研习 · 基于倪海厦先生天纪内容整理</view>
+  <view class="footer">六壬趣味问答 · 基于倪海厦先生天纪内容整理</view>
 </view>

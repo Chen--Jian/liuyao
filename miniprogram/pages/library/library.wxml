@@ -1,5 +1,8 @@
 <!--pages/library/library.wxml-->
-<view class="container">
+<view class="container star-page">
+  <view class="subpage-starfield" aria-hidden="true">
+    <view class="subpage-star star-a"></view><view class="subpage-star star-b"></view><view class="subpage-star star-c"></view><view class="subpage-star star-d"></view><view class="subpage-star star-e"></view><view class="subpage-star star-f"></view>
+  </view>
   <view class="search-box">
     <input class="search-input" placeholder="搜索象名、象辞..." placeholder-class="ph" value="{{filterKey}}" bindinput="onSearch" />
   </view>

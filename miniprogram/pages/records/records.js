@@ -21,6 +21,11 @@ Page({
   loadRecords: function() {
     var records = getRecords();
     records.sort(function(a, b) { return b.id - a.id; });
+    var signature = records.map(function(record) {
+      return [record.id, record.question, record.guaId || '', record.palaceName || '', record.fortuneLevel || record.fortune || ''].join('|');
+    }).join('~');
+    if (signature === this._recordsSignature && this.data.hasLoaded) return;
+    this._recordsSignature = signature;
     var formatted = [];
     for (var i = 0; i < records.length; i++) {
       var r = records[i];
@@ -61,7 +66,7 @@ Page({
       return;
     }
     wx.showToast({
-      title: '六壬小助手学习记录暂不支持详情',
+      title: '六壬趣味问答记录暂不支持详情',
       icon: 'none'
     });
   },
@@ -86,8 +91,8 @@ Page({
     if (this.data.records.length === 0) return;
     var self = this;
     wx.showModal({
-      title: '清空学习记录',
-      content: '确定清空所有学习记录？',
+      title: '清空提问记录',
+      content: '确定清空所有提问记录？',
       success: function(res) {
         if (res.confirm) {
           clearRecords();

@@ -14,6 +14,7 @@
 .starfield {
   position: absolute; top: 0; left: 0; right: 0; bottom: 0;
   pointer-events: none; overflow: hidden;
+  z-index: 1;
   background-image:
     radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,0.8), transparent),
     radial-gradient(1px 1px at 28% 42%, rgba(255,255,255,0.5), transparent),
@@ -35,12 +36,86 @@
     radial-gradient(1px 1px at 38% 15%, rgba(255,255,255,0.4), transparent),
     radial-gradient(1px 1px at 95% 85%, rgba(255,255,255,0.5), transparent),
     radial-gradient(1px 1px at 52% 95%, rgba(255,255,255,0.3), transparent);
-  animation: starfieldTwinkle 4s ease-in-out infinite;
+  /* 黄金角螺旋加正弦微扰：分布自然，避免规则网格感。 */
+  background-image:
+    radial-gradient(1rpx 1rpx at 52% 50%, rgba(220, 244, 255, 0.45), transparent 100%),
+    radial-gradient(1rpx 1rpx at 44% 58%, rgba(224, 247, 255, 0.36), transparent 100%),
+    radial-gradient(1.5rpx 1.5rpx at 60% 42%, rgba(255, 246, 213, 0.48), transparent 100%),
+    radial-gradient(1rpx 1rpx at 36% 47%, rgba(197, 231, 255, 0.32), transparent 100%),
+    radial-gradient(1rpx 1rpx at 58% 66%, rgba(220, 244, 255, 0.38), transparent 100%),
+    radial-gradient(1rpx 1rpx at 68% 55%, rgba(255, 246, 213, 0.42), transparent 100%),
+    radial-gradient(1rpx 1rpx at 48% 32%, rgba(200, 235, 255, 0.35), transparent 100%),
+    radial-gradient(1.5rpx 1.5rpx at 30% 61%, rgba(220, 244, 255, 0.46), transparent 100%),
+    radial-gradient(1rpx 1rpx at 71% 34%, rgba(202, 234, 255, 0.32), transparent 100%),
+    radial-gradient(1rpx 1rpx at 39% 29%, rgba(255, 246, 213, 0.4), transparent 100%),
+    radial-gradient(1rpx 1rpx at 24% 43%, rgba(220, 244, 255, 0.3), transparent 100%),
+    radial-gradient(1rpx 1rpx at 49% 76%, rgba(201, 234, 255, 0.34), transparent 100%),
+    radial-gradient(1.5rpx 1.5rpx at 78% 63%, rgba(255, 246, 213, 0.44), transparent 100%),
+    radial-gradient(1rpx 1rpx at 67% 23%, rgba(220, 244, 255, 0.31), transparent 100%),
+    radial-gradient(1rpx 1rpx at 29% 74%, rgba(205, 237, 255, 0.36), transparent 100%),
+    radial-gradient(1rpx 1rpx at 18% 56%, rgba(220, 244, 255, 0.29), transparent 100%),
+    radial-gradient(1rpx 1rpx at 47% 17%, rgba(255, 246, 213, 0.38), transparent 100%),
+    radial-gradient(1.5rpx 1.5rpx at 83% 40%, rgba(210, 240, 255, 0.42), transparent 100%),
+    radial-gradient(1rpx 1rpx at 61% 83%, rgba(220, 244, 255, 0.33), transparent 100%),
+    radial-gradient(1rpx 1rpx at 33% 20%, rgba(202, 234, 255, 0.3), transparent 100%),
+    radial-gradient(1rpx 1rpx at 12% 33%, rgba(255, 246, 213, 0.34), transparent 100%),
+    radial-gradient(1rpx 1rpx at 21% 82%, rgba(220, 244, 255, 0.3), transparent 100%),
+    radial-gradient(1rpx 1rpx at 76% 80%, rgba(204, 237, 255, 0.34), transparent 100%),
+    radial-gradient(1.5rpx 1.5rpx at 91% 57%, rgba(255, 246, 213, 0.38), transparent 100%),
+    radial-gradient(1rpx 1rpx at 73% 13%, rgba(220, 244, 255, 0.29), transparent 100%),
+    radial-gradient(1rpx 1rpx at 40% 91%, rgba(202, 234, 255, 0.3), transparent 100%),
+    radial-gradient(1rpx 1rpx at 7% 68%, rgba(220, 244, 255, 0.28), transparent 100%);
+  opacity: 0.68;
+  animation: starfieldTwinkle 7s ease-in-out infinite;
+}
+
+.star {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  width: 4rpx;
+  height: 4rpx;
+  border-radius: 50%;
+  background: #dff7ff;
+  box-shadow: 0 0 8rpx 2rpx rgba(154, 226, 255, 0.82);
+  opacity: 0.3;
+  animation-name: starPulse;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.star-medium {
+  width: 6rpx;
+  height: 6rpx;
+  background: #fff4ce;
+  box-shadow: 0 0 12rpx 3rpx rgba(255, 231, 160, 0.8);
+}
+
+.star-large {
+  width: 8rpx;
+  height: 8rpx;
+  background: #f7fdff;
+  box-shadow: 0 0 16rpx 4rpx rgba(173, 230, 255, 0.95);
+}
+
+@keyframes starPulse {
+  0%, 100% { opacity: 0.18; transform: scale(0.65); }
+  45% { opacity: 0.95; transform: scale(1.2); }
+  58% { opacity: 0.62; transform: scale(0.9); }
+}
+
+/* 内容位于星空之上，星点在背景之上，形成稳定的三层层级。 */
+.today-card,
+.hero,
+.daily-section,
+.method-cards,
+.footer-quote {
+  z-index: 2;
 }
 
 @keyframes starfieldTwinkle {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 1; }
+  0%, 100% { opacity: 0.68; }
+  50% { opacity: 0.9; }
 }
 
 @keyframes pageFadeIn {
@@ -64,14 +139,43 @@
   color: #e6f1ff;
 }
 
-.today-mark {
+.calendar-starfield {
   position: absolute;
-  top: -22rpx;
-  right: 12rpx;
-  font-size: 176rpx;
-  line-height: 1;
-  color: rgba(0, 245, 255, 0.06);
-  font-weight: 300;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.calendar-star {
+  position: absolute;
+  width: 4rpx;
+  height: 4rpx;
+  border-radius: 50%;
+  background: #e7fbff;
+  box-shadow: 0 0 10rpx 2rpx rgba(128, 219, 255, 0.86);
+  opacity: 0.22;
+  animation-name: calendarStarPulse;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.today-head,
+.stem-row,
+.almanac-section,
+.almanac-line,
+.wear-module {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes calendarStarPulse {
+  0%, 100% { opacity: 0.12; transform: scale(0.7); }
+  48% { opacity: 0.78; transform: scale(1.25); }
+  65% { opacity: 0.36; transform: scale(0.88); }
 }
 
 .today-head {
@@ -299,3 +403,84 @@
   position: relative; z-index: 1;
 }
 .quote-src { display: block; font-size: 22rpx; margin-top: 8rpx; color: #3d4a66; }
+
+/* 每日穿搭 */
+.wear-module {
+  position: relative;
+  margin-top: 26rpx;
+  padding-top: 22rpx;
+  border-top: 1rpx solid rgba(0, 245, 255, 0.16);
+}
+
+.wear-module-head {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 14rpx;
+}
+
+.wear-element {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #00f5ff;
+  color: #07111e;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.wear-title { color: #e6f1ff; font-size: 30rpx; font-weight: 800; }
+.wear-subtitle { margin-top: 4rpx; color: #8892b0; font-size: 22rpx; }
+.wear-tabs { display: flex; margin: 4rpx 0 10rpx; border: 1rpx solid rgba(0,245,255,0.16); border-radius: 8rpx; overflow: hidden; }
+.wear-tab { flex: 1; height: 56rpx; display: flex; align-items: center; justify-content: center; color: #8892b0; font-size: 23rpx; }
+.wear-tab.active { color: #07111e; background: #00f5ff; font-weight: 800; }
+
+.wear-tier {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  min-height: 78rpx;
+  padding: 12rpx 0;
+  border-top: 1rpx solid rgba(0, 245, 255, 0.12);
+}
+
+.wear-tier-label {
+  width: 54rpx;
+  padding: 7rpx 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  border: 1rpx solid currentColor;
+  border-radius: 5rpx;
+  text-align: center;
+  font-size: 21rpx;
+  line-height: 1;
+}
+
+.wear-tier-copy { min-width: 0; flex: 1; color: #e6f1ff; font-size: 26rpx; font-weight: 800; }
+.wear-tier-copy text { display: block; margin-top: 4rpx; color: #8892b0; font-size: 20rpx; font-weight: 400; }
+.wear-swatches { display: flex; flex: none; gap: 7rpx; }
+.wear-swatch { width: 34rpx; height: 34rpx; border: 1rpx solid rgba(255,255,255,0.16); border-radius: 7rpx; box-sizing: border-box; }
+.wear-tier.best { color: #55e59b; }.wear-tier.good { color: #6dd8ff; }.wear-tier.neutral { color: #f1c76a; }.wear-tier.caution { color: #b9c1ca; }.wear-tier.avoid { color: #df7184; }
+.wear-detail { display: flex; align-items: center; gap: 18rpx; min-height: 160rpx; padding: 18rpx 4rpx 6rpx; color: #b8c4da; font-size: 25rpx; line-height: 1.7; }
+.wear-detail-icon { width: 58rpx; height: 58rpx; display: flex; align-items: center; justify-content: center; flex: none; border: 1rpx solid #00f5ff; border-radius: 50%; color: #00f5ff; font-size: 28rpx; }
+.wear-compass { width: 100rpx; height: 100rpx; display: flex; align-items: center; justify-content: center; flex: none; border: 2rpx solid #00f5ff; border-radius: 50%; color: #00f5ff; font-size: 42rpx; font-weight: 800; }
+.number-detail { flex-direction: column; justify-content: center; text-align: center; }.wear-numbers { color: #ffcf6a; font-size: 60rpx; font-weight: 800; line-height: 1; }
+.jewelry-panel { padding-top: 10rpx; }
+.jewelry-head { display: flex; align-items: center; justify-content: space-between; margin: 8rpx 0 18rpx; color: #e6f1ff; font-size: 30rpx; font-weight: 800; }
+.jewelry-head text:last-child { color: #8892b0; font-size: 21rpx; font-weight: 400; }
+.jewelry-card { display: flex; align-items: center; gap: 18rpx; min-height: 108rpx; margin-bottom: 14rpx; padding: 18rpx; box-sizing: border-box; background: rgba(13,22,40,0.76); border: 1rpx solid rgba(108,151,208,0.24); border-radius: 16rpx; }
+.jewelry-icon { width: 56rpx; height: 56rpx; display: flex; align-items: center; justify-content: center; flex: none; border-radius: 50%; background: rgba(52,130,190,0.35); color: #d5efff; font-size: 24rpx; }
+.jewelry-copy { min-width: 0; color: #e6f1ff; font-size: 28rpx; font-weight: 800; }.jewelry-copy > text { display: block; margin-top: 7rpx; color: #9fb0cf; font-size: 23rpx; font-weight: 400; line-height: 1.45; }.jewelry-copy .jewelry-material { width: 100%; height: 34rpx; margin-top: 7rpx; overflow: hidden; color: #76d9d3; font-size: 22rpx; font-weight: 400; line-height: 34rpx; white-space: nowrap; }.jewelry-material text { display: inline; margin: 0; color: inherit; font-size: inherit; font-weight: inherit; line-height: inherit; white-space: nowrap; }.jewelry-material-measure { position: absolute; visibility: hidden; display: inline-block; height: 0; overflow: hidden; color: #76d9d3; font-size: 22rpx; font-weight: 400; line-height: 34rpx; white-space: nowrap; }
+.jewelry-card.priority .jewelry-icon { background: rgba(24,150,151,0.35); color: #5effe2; }.jewelry-card.priority { border-color: rgba(0,245,255,0.24); }
+.wear-content-head { display: flex; align-items: center; justify-content: space-between; margin: 12rpx 0 18rpx; color: #e6f1ff; font-size: 30rpx; font-weight: 800; }
+.wear-content-head text:last-child { color: #8892b0; font-size: 21rpx; font-weight: 400; }
+.direction-compass { position: relative; width: 250rpx; height: 250rpx; margin: 14rpx auto 22rpx; border: 1rpx solid rgba(0,245,255,0.72); border-radius: 50%; box-sizing: border-box; color: #9fb0cf; font-size: 27rpx; }
+.direction-compass > text { position: absolute; }.compass-north { top: 22rpx; left: 50%; transform: translateX(-50%); }.compass-east { top: 50%; right: 22rpx; transform: translateY(-50%); }.compass-south { bottom: 22rpx; left: 50%; transform: translateX(-50%); }.compass-west { top: 50%; left: 22rpx; transform: translateY(-50%); }
+.compass-core { top: 50%; left: 50%; width: 72rpx; height: 72rpx; display: flex; align-items: center; justify-content: center; border: 1rpx solid #00f5ff; border-radius: 50%; background: #166e9d; color: #e6faff; font-size: 30rpx; transform: translate(-50%, -50%); }
+.direction-compass.north .compass-north, .direction-compass.east .compass-east, .direction-compass.south .compass-south, .direction-compass.west .compass-west { color: #00f5ff; font-weight: 800; }.direction-compass.center .compass-core { background: #b98938; }
+.direction-card { display: flex; align-items: center; gap: 16rpx; padding: 18rpx; border: 1rpx solid rgba(0,245,255,0.24); border-radius: 16rpx; background: rgba(13,22,40,0.76); color: #e6f1ff; font-size: 28rpx; font-weight: 800; }.direction-card-icon { width: 54rpx; height: 54rpx; display: flex; align-items: center; justify-content: center; flex: none; border: 1rpx solid #00f5ff; border-radius: 12rpx; color: #00f5ff; font-size: 34rpx; }.direction-card text { display: block; margin-top: 6rpx; color: #9fb0cf; font-size: 23rpx; font-weight: 400; line-height: 1.5; }
+.number-panel { padding: 2rpx 0 12rpx; }.number-blocks { display: flex; justify-content: center; gap: 22rpx; margin: 36rpx 0 30rpx; }.number-blocks view { width: 112rpx; height: 112rpx; display: flex; align-items: center; justify-content: center; border: 1rpx solid #00d9ff; border-radius: 18rpx; background: linear-gradient(145deg, #1b4e78, #102742); color: #e6f1ff; font-size: 54rpx; font-weight: 800; }.number-description { display: block; color: #aebbd1; font-size: 25rpx; line-height: 1.75; }

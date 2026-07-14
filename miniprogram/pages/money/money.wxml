@@ -1,12 +1,15 @@
-<view class="money-page">
+<view class="money-page star-page">
+  <view class="subpage-starfield" aria-hidden="true">
+    <view class="subpage-star star-a"></view><view class="subpage-star star-b"></view><view class="subpage-star star-c"></view><view class="subpage-star star-d"></view><view class="subpage-star star-e"></view><view class="subpage-star star-f"></view>
+  </view>
 
   <!-- Step 1: 输入问题 -->
   <view class="step-panel" wx:if="{{step === 1}}">
-    <view class="page-title">六层象意</view>
+    <view class="page-title">金钱趣味问答</view>
     <view class="page-desc">心念专一，默想所问之事</view>
 
     <view class="form-card">
-      <view class="form-label">今日所问</view>
+      <view class="form-label">您的疑问</view>
       <textarea class="question-input" placeholder="请输入今天想聊点什么..." placeholder-class="ph" value="{{question}}" bindinput="onQuestionInput" maxlength="100" />
     </view>
 
@@ -17,7 +20,7 @@
       </view>
     </view>
 
-    <button class="btn-primary" bindtap="startShake">开始摇象</button>
+    <button class="btn-primary" bindtap="startShake">开始提问</button>
   </view>
 
   <!-- Step 2: 摇象中 -->

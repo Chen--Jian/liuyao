@@ -45,7 +45,7 @@
     "disableSWC": true
   },
   "appid": "wx02ffc1ecf96a09da",
-  "projectname": "天纪研习",
+  "projectname": "六壬模拟趣味问答",
   "libVersion": "2.20.1",
   "cloudfunctionTemplateRoot": "cloudfunctionTemplate/",
   "condition": {

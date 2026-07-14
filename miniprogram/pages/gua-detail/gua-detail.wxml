@@ -1,4 +1,7 @@
-<view class="container" wx:if="{{gua}}">
+<view class="container star-page" wx:if="{{gua}}">
+  <view class="subpage-starfield" aria-hidden="true">
+    <view class="subpage-star star-a"></view><view class="subpage-star star-b"></view><view class="subpage-star star-c"></view><view class="subpage-star star-d"></view><view class="subpage-star star-e"></view><view class="subpage-star star-f"></view>
+  </view>
   <view class="gua-header">
     <view class="gua-symbol-large">
       <view wx:for="{{gua.yao}}" wx:for-item="y" wx:key="*this" class="yao-row" wx:for-index="yi">
